@@ -68,7 +68,7 @@
     return true;
   };
 
-  TodoViewModel.prototype.removeTodo = function () {
+  TodoViewModel.prototype.deleteTodo = function () {
     this.onRemove(this);
   };
 
