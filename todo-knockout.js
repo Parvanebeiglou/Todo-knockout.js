@@ -78,6 +78,7 @@
     this.newTodoTitle = ko.observable('');
     this.currentFilter = ko.observable('all');
     this.isUploading = ko.observable(false);
+    this.uploadStatus = ko.observable('');
     this.todos = ko.observableArray([]);
     this.filteredTodos = ko.pureComputed(() => {
       const filter = this.currentFilter();
@@ -196,7 +197,49 @@
       this.isUploading(false);
     }
   };
-  
+
+  AppViewModel.prototype.downloadTodos = async function () {
+    this.uploadStatus('Downloading...');
+
+    try {
+      const response = await fetch('http://localhost:3000/api/todos');
+
+      if (!response.ok) {
+        throw new Error(`Server error: ${response.status}`);
+      }
+
+      const downloadedTodos = await response.json();
+
+      if (!Array.isArray(downloadedTodos)) {
+        throw new Error('Invalid todo data.');
+      }
+
+      this.todos(
+        downloadedTodos.map((todo) => {
+          if (
+            !todo ||
+            (typeof todo.id !== 'string' && typeof todo.id !== 'number') ||
+            typeof todo.title !== 'string' ||
+            typeof todo.completed !== 'boolean'
+          ) {
+            throw new Error('Invalid todo format.');
+          }
+
+          return this.makeTodo(todo);
+        }),
+      );
+
+      saveTodos(this.todos());
+
+      this.uploadStatus('Download successful!');
+      alert('Download successful!');
+    } catch (error) {
+      console.error('Download error:', error);
+      this.uploadStatus('Download failed!');
+      alert('Download failed: ' + error.message);
+    }
+  };
+
   AppViewModel.prototype.setFilter = function (filter) {
     this.currentFilter(filter);
   };

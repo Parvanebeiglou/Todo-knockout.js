@@ -50,7 +50,8 @@ body {
     margin: 8px 0 0;
 }
 
-#upload-button {
+#upload-button,
+#download-button {
     width: 20%;
     text-align: left;
     background-color: rgb(73, 172, 34);
@@ -60,7 +61,8 @@ body {
     color: white;
 }
 
-#upload-button:hover {
+#upload-button:hover,
+#download-button:hover {
     font-weight: bold;
 }
 
