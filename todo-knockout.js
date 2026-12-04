@@ -36,7 +36,9 @@
   TodoViewModel.prototype.editTodo = function (_, event) {
     this.draftTitle(this.title());
     this.onEdit(this);
-    const input = event.currentTarget.closest('li').querySelector('.edit-input');
+    const input = event.currentTarget
+      .closest('li')
+      .querySelector('.edit-input');
     setTimeout(() => input.focus(), 0);
   };
 
@@ -75,6 +77,7 @@
   function AppViewModel() {
     this.newTodoTitle = ko.observable('');
     this.currentFilter = ko.observable('all');
+    this.isUploading = ko.observable(false);
     this.todos = ko.observableArray([]);
     this.filteredTodos = ko.pureComputed(() => {
       const filter = this.currentFilter();
@@ -161,6 +164,39 @@
     return true;
   };
 
+  AppViewModel.prototype.uploadTodos = async function () {
+    if (this.isUploading()) return;
+
+    this.isUploading(true);
+
+    try {
+      const todosData = this.todos().map((todo) => ({
+        id: todo.id,
+        title: todo.title(),
+        completed: todo.completed(),
+      }));
+
+      const response = await fetch('http://localhost:3000/api/todos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(todosData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Upload failed.');
+      }
+
+      alert('Upload successful!');
+    } catch (error) {
+      console.error(error);
+      alert('Upload failed!');
+    } finally {
+      this.isUploading(false);
+    }
+  };
+  
   AppViewModel.prototype.setFilter = function (filter) {
     this.currentFilter(filter);
   };

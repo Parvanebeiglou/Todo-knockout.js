@@ -8,7 +8,15 @@
     <div class="line"></div>
     <div class="line2"></div>
     <div class="todo-box">
-      <h2>Todo List</h2>
+      <div class="navbar">
+        <button
+          id="upload-button"
+          data-bind="click: uploadTodos, disable: isUploading"
+        >
+          Upload
+        </button>
+      </div>
+      <h2 style="margin: 0 16px 20px; color: white; font-size: 3vw;">Todo List</h2>
       <div class="input-section">
         <input
           id="todo-input"
@@ -16,24 +24,32 @@
           placeholder="Enter a todo"
           data-bind="textInput: newTodoTitle, event: { keydown: onAddKeydown }"
         />
-        <button id="add-button" type="button" data-bind="click: addTodo">Add</button>
+        <button id="add-button" type="button" data-bind="click: addTodo">
+          Add
+        </button>
       </div>
       <div class="filter-section" aria-label="Filter todos">
         <button
           class="filter-button"
           type="button"
           data-bind="click: function () { setFilter('all'); }, css: { active: currentFilter() === 'all' }"
-        >All</button>
+        >
+          All
+        </button>
         <button
           class="filter-button"
           type="button"
           data-bind="click: function () { setFilter('active'); }, css: { active: currentFilter() === 'active' }"
-        >Active</button>
+        >
+          Active
+        </button>
         <button
           class="filter-button"
           type="button"
           data-bind="click: function () { setFilter('completed'); }, css: { active: currentFilter() === 'completed' }"
-        >Completed</button>
+        >
+          Completed
+        </button>
       </div>
       <ul id="todoList" data-bind="foreach: filteredTodos">
         <li data-bind="css: { completed: completed }">
@@ -56,22 +72,30 @@
               class="todo-button"
               type="button"
               data-bind="click: editTodo, visible: !isEditing()"
-            >Edit</button>
+            >
+              Edit
+            </button>
             <button
               class="todo-button remove"
               type="button"
               data-bind="click: deleteTodo, visible: !isEditing()"
-            >Delete</button>
+            >
+              Delete
+            </button>
             <button
               class="todo-button"
               type="button"
               data-bind="click: saveTodo, visible: isEditing"
-            >Save</button>
+            >
+              Save
+            </button>
             <button
               class="todo-button"
               type="button"
               data-bind="click: cancelEdit, visible: isEditing"
-            >Cancel</button>
+            >
+              Cancel
+            </button>
           </div>
         </li>
       </ul>
